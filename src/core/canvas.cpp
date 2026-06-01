@@ -14,8 +14,9 @@ void processInput(GLFWwindow *window)
         glfwSetWindowShouldClose(window, true);
 }
 
-Canvas::Canvas(int width, int height) : width(width), height(height)
+Canvas::Canvas(int width, int height, std::array<float, 4> bkgrnd_color) : width(width), height(height), bkgrnd_color(bkgrnd_color)
 {
+    // initializing GLFW and creating a window
     glfwInit();
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -44,6 +45,11 @@ Canvas::~Canvas()
     glfwTerminate();
 }
 
+void Canvas::add_object(std::unique_ptr<PlotObject> plot_object)
+{
+    plot_objects.push_back(std::move(plot_object));
+}
+
 void Canvas::show()
 {
     while (!glfwWindowShouldClose(window))
@@ -57,6 +63,11 @@ void Canvas::show()
 
 void Canvas::render()
 {
-
+    glClearColor(bkgrnd_color[0], bkgrnd_color[1], bkgrnd_color[2], bkgrnd_color[3]);
+    glClear(GL_COLOR_BUFFER_BIT);
+    for (auto& plot_object: plot_objects)
+    {
+        plot_object->draw();
+    }
 }
 

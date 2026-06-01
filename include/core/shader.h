@@ -1,5 +1,4 @@
-#ifndef SHADER_H
-#define SHADER_H
+#pragma once
 
 #include <glad/gl.h>
 #include <string>
@@ -11,7 +10,7 @@ class Shader
 {
 public:
     
-    unsigned int ID; // the program ID
+    unsigned int ID = 0; // shader program ID
 
     Shader(const char* vertexPath, const char* fragmentPath); // reads shader source code and builds shader program
     
@@ -24,5 +23,3 @@ public:
     void setInt(const std::string &name, int value) const;
     void setFloat(const std::string &name, float value) const;
 };
-
-#endif

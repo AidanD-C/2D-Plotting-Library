@@ -1,57 +1,18 @@
 const char* VERTEX_SHADER_PATH = "shaders/vertex_shader.txt";
 const char* FRAGMENT_SHADER_PATH = "shaders/fragment_shader.txt";
-
-
-float vertices[] = {
-// positions // colors
-0.5f, -0.5f, 0.0f, // bottom right
--0.5f, -0.5f, 0.0f, // bottom left
-0.0f, 0.5f, 0.0f, // top
-};
+#include "core/shader.h"
+#include "core/canvas.h"
+#include "plot_objects/axes.h"
 
 int main()
 {   
-    // initializing GLFW and creating a window
-    
-
     Shader basic_shader(VERTEX_SHADER_PATH, FRAGMENT_SHADER_PATH);
 
-    // creating a vertex array object which makes it more convenient to switch between different vertex data and attribute configurations. Also just makes binding vertex buffers easier.
-    unsigned int VAO;
-    unsigned int VBO;
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
+    Canvas can(10,10);
 
-    // 1. bind Vertex Array Object
-    glBindVertexArray(VAO);
-    // 2. copy our vertices array in a buffer for OpenGL to use
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    can.add_object(std::make_unique<Axes>(&basic_shader));
 
-    // 3. then set our vertex attributes pointers
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-    
-    // render loop
-    while(!glfwWindowShouldClose(window))
-    {
-        // input
-        
-
-        // rendering commands here
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-        basic_shader.use();
-        // now render the triangle
-        glBindVertexArray(VAO);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
-
-        // check and call events and swap the buffers
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-    }
-
-    glfwTerminate();
+    can.show();
 
     return 0;
 }

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(LearnOpenGL)
+project(2DPlottingLibrary)
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -10,6 +10,8 @@ include_directories(
 
 link_directories("C:/Users/dcaid/Git repos/cpp_libs/opengl_libs/lib")
 
-add_executable(main src/main.cpp src/gl.c)
+file(GLOB_RECURSE SOURCES "src/*.cpp" "src/*.c")
+
+add_executable(main ${SOURCES})
 
 target_link_libraries(main glfw3 opengl32)
